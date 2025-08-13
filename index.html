@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo: Imunologia Tumoral</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --background-color: #f0f2f5;
+            --container-bg: #ffffff;
+            --text-color: #333;
+            --primary-color: #0056b3;
+            --correct-color: #28a745;
+            --incorrect-color: #dc3545;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: var(--container-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .question-block {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list button {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .options-list button .option-letter {
+            font-weight: 700;
+            margin-right: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .options-list button:hover:not(:disabled) {
+            background-color: #f8f9fa;
+            border-color: var(--primary-color);
+        }
+        
+        .options-list button:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .options-list button.correct {
+            background-color: #eafaf1;
+            color: var(--correct-color);
+            border-color: var(--correct-color);
+            font-weight: 600;
+        }
+        
+        .options-list button.correct .option-letter {
+            background-color: var(--correct-color);
+        }
+
+        .options-list button.incorrect {
+            background-color: #fdeded;
+            color: var(--incorrect-color);
+            border-color: var(--incorrect-color);
+        }
+        
+        .options-list button.incorrect .option-letter {
+            background-color: var(--incorrect-color);
+        }
+        
+        .justification-container {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .justification-container h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .justification-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid;
+        }
+        
+        .justification-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .justification-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .correct-justification {
+            border-color: var(--correct-color);
+            background-color: #eafaf1;
+        }
+        
+        .incorrect-justification {
+            border-color: var(--incorrect-color);
+            background-color: #fdeded;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Quiz Interativo: Imunologia Tumoral</h1>
+
+        <h2>Tema 1: Marcas Registradas do Câncer e Desenvolvimento Tumoral</h2>
+        <div class="question-block" id="q1">
+            <p class="question-text">1. Uma evolução conceitual importante na compreensão do câncer é o reconhecimento de características que vão além de mutações genéticas diretas. Uma dessas marcas emergentes é a capacidade das células cancerígenas de transitar entre diferentes estados celulares. Qual marca registrada estabelecida é mais diretamente viabilizada por essa plasticidade celular aumentada?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Indução ou acesso à vasculatura.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Ativação da invasão e metástase.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Evasão dos supressores de crescimento.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Desregulação da energética celular.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A angiogênese é uma capacidade distinta, embora possa ser influenciada por células em diferentes estados, não é a consequência mais direta da plasticidade.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> A plasticidade fenotípica (como a transição epitélio-mesenquimal) é uma característica emergente que permite às células cancerígenas adquirir traços migratórios e invasivos, sendo a base para a ativação da invasão e metástase.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A evasão de supressores de crescimento é geralmente associada a mutações em genes como p53 e Rb, sendo uma das marcas fundamentais iniciais.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A desregulação do metabolismo, como o Efeito Warburg, é uma capacidade adquirida para sustentar o crescimento rápido, mas não é uma consequência direta da plasticidade fenotípica.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q2">
+            <p class="question-text">2. A progressão de um tumor localizado e benigno para uma doença maligna e metastática requer a aquisição de várias capacidades-chave. Qual par de habilidades é indispensável para essa transição?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Insensibilidade a inibidores de crescimento e potencial de replicação ilimitado.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Angiogênese sustentada e habilidade para invasão de tecidos.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Evasão da apoptose e autossuficiência em fatores de crescimento.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Energética celular desregulada e defeitos no reparo de DNA.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Essas características são importantes para o crescimento do tumor primário, mas não são suficientes para a metástase. Um tumor benigno já pode possuí-las.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Para um tumor crescer além de um tamanho mínimo e se espalhar para locais distantes, ele precisa criar seu próprio suprimento sanguíneo (angiogênese) e ter a capacidade de invadir os tecidos circundantes e a corrente sanguínea/linfática (invasão).</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Assim como a alternativa A, estas são marcas registradas importantes para a sobrevivência e crescimento do tumor inicial, mas não definem a transição para a malignidade metastática.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Defeitos no reparo de DNA geram instabilidade genômica que permite a aquisição de outras marcas, mas não são, por si só, os mecanismos diretos de metástase.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q3">
+            <p class="question-text">3. No contexto de condições inflamatórias crônicas, como a colite ulcerativa, que levam ao câncer de cólon, qual é o papel iniciador primário da inflamação?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Ativa diretamente oncogenes por meio de modificações epigenéticas.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Cria um microambiente reativo que promove dano contínuo ao DNA e mutações.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Recruta células imunes maduras que são imediatamente suprimidas.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Estabelece um estroma tumoral totalmente formado desde o princípio.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Embora a inflamação possa levar a alterações epigenéticas, seu papel mais direto e primário na iniciação do tumor é o dano genético.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> A inflamação crônica libera espécies reativas de oxigênio e outros mediadores que causam danos constantes ao DNA das células epiteliais, aumentando a taxa de mutação e a probabilidade do surgimento de uma célula transformada, que inicia o tumor.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A supressão de células imunes é um mecanismo de escape tumoral que ocorre mais tarde. Na fase inicial, a inflamação é um processo ativo de dano tecidual.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> O estroma tumoral se desenvolve e é moldado ao longo do tempo. A inflamação inicia o processo, mas não cria um estroma completo desde o início.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q4">
+            <p class="question-text">4. Biomarcadores como o PSA frequentemente se encontram elevados no câncer, mas carecem de poder diagnóstico definitivo por si só. Qual é a razão fundamental para essa limitação?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>O marcador é produzido apenas por células metastáticas, não por tumores em estágio inicial.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>O marcador indica uma proliferação celular anormal que também pode ocorrer em condições benignas.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>O marcador é um antígeno embrionário reexpresso apenas em cânceres muito agressivos.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>O marcador é rapidamente eliminado da corrente sanguínea, levando a falsos negativos frequentes.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Muitos marcadores, como o PSA, estão elevados em tumores localizados e não apenas em doenças metastáticas.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Esta é a principal limitação. O PSA, por exemplo, está elevado na hiperplasia prostática benigna, e o CA-125 na endometriose. Ambos indicam uma alteração tecidual e proliferação, mas não são específicos para o câncer.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Embora alguns marcadores sejam antígenos onco-fetais (como o CEA), esta não é uma regra geral para todos os marcadores e não é a razão fundamental da falta de especificidade do PSA, por exemplo.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A meia-vida do marcador no sangue não é a razão principal para sua falta de especificidade diagnóstica.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q5">
+            <p class="question-text">5. Comparando os modelos conceituais mais antigos e os mais recentes sobre as marcas registradas do câncer, uma adição significativa foi a inclusão formal do papel do sistema imune. Qual conceito foi explicitamente adicionado para refletir a interação do tumor com a imunidade do hospedeiro?</p>
+            <ul class="options-list">
+                <li><button data-option="a" data-correct="true"><span class="option-letter">A</span>Estado inflamatório como promotor tumoral.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Instabilidade genômica e mutação.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Habilitação da imortalidade replicativa.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Manutenção do sinal proliferativo sustentado.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item correct-justification"><strong>Alternativa A: Correta.</strong> Na atualização de 2011 das "Marcas Registradas do Câncer", a "Inflamação promotora de tumor" e o "Escape da destruição imune" foram adicionados, reconhecendo formalmente que a interação com o sistema imunológico é uma capacidade fundamental adquirida pelo câncer.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> A instabilidade genômica já era considerada uma característica habilitadora fundamental nos modelos anteriores.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A imortalidade replicativa (associada à atividade da telomerase) foi uma das seis marcas originais propostas em 2000.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A sinalização proliferativa sustentada também foi uma das marcas originais, representando a independência das células cancerígenas de sinais externos de crescimento.</div>
+            </div>
+        </div>
+
+        <h2>Tema 2: Resposta Imune Contra Tumores</h2>
+        <div class="question-block" id="q6">
+            <p class="question-text">6. As células Natural Killer (NK) são um componente crítico da resposta imune inata contra tumores. Como elas reconhecem e são ativadas primariamente para destruir uma célula-alvo?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Reconhecendo neoantígenos apresentados nas moléculas de MHC de classe I da célula.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Através de receptores Toll-like (TLRs) que identificam proteínas específicas do tumor.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Detectando a ausência de moléculas de MHC de classe I, o que desengaja seus receptores inibitórios.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Em resposta a altos níveis de IL-10 e TGF-β no microambiente.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> O reconhecimento de antígenos peptídicos em MHC classe I é o mecanismo característico dos linfócitos T CD8+, não das células NK.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> TLRs reconhecem padrões moleculares associados a patógenos (PAMPs) ou danos (DAMPs), mas não é o mecanismo primário de reconhecimento de alvo pelas células NK.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Este é o modelo "missing-self". Células normais expressam MHC-I, que se liga a receptores inibitórios na célula NK, enviando um sinal de "não mate". Células tumorais frequentemente diminuem a expressão de MHC-I para escapar dos linfócitos T, mas isso as torna alvos das células NK, pois o sinal inibitório é perdido.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> IL-10 e TGF-β são citocinas imunossupressoras que inibem a função das células NK e de outras células imunes, em vez de ativá-las.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q7">
+            <p class="question-text">7. A capacidade de um tumor sobreviver e evadir o sistema imune é inversamente proporcional à sua imunogenicidade. Qual dos seguintes perfis é característico de um tumor que evoluiu com sucesso para ter baixa imunogenicidade?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Alta expressão de proteínas mutadas (neoantígenos) e peptídeos derivados de vírus.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Expressão das próprias moléculas de MHC do organismo apresentando antígenos muito semelhantes aos autoantígenos normais.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Superexpressão de moléculas coestimuladoras como B7.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Uma alta carga mutacional, levando à geração constante de novos antígenos potenciais.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Neoantígenos e antígenos virais são altamente imunogênicos, pois são reconhecidos como "não-próprios" pelo sistema imune, aumentando a probabilidade de eliminação do tumor.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Um tumor de baixa imunogenicidade se assemelha a uma célula normal. Ao expressar antígenos próprios ou muito semelhantes aos próprios (TAAs), ele evita ser reconhecido como perigoso pelo sistema imune, que é tolerante a autoantígenos.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A superexpressão de moléculas coestimuladoras (sinal 2) em conjunto com a apresentação de antígenos (sinal 1) levaria a uma forte ativação de linfócitos T, e não à evasão.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Uma alta carga mutacional está diretamente correlacionada com uma maior imunogenicidade, pois aumenta a chance de gerar neoantígenos que podem ser alvo da resposta imune.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q8">
+            <p class="question-text">8. A ativação eficaz de linfócitos T citotóxicos (CTLs) contra um tumor é um processo de múltiplas etapas. Qual sequência de eventos descreve corretamente a via ideal para essa ativação?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Células NK liberam perforina -> Células dendríticas são ativadas -> Células dendríticas apresentam antígenos tumorais em MHC-II para células T CD8+.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Células dendríticas apresentam antígeno tumoral via MHC-II para células Th1 -> Células Th1 ativam macrófagos M2 para matar células tumorais.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Células dendríticas apresentam antígenos tumorais tanto em MHC-I quanto em MHC-II -> IL-12 promove a ativação de células Th1 -> Células Th1 ajudam a ativar células T CD8+ e macrófagos M1.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Células tumorais ativam diretamente células T CD8+ ao expressar altos níveis de PD-L1.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Células dendríticas apresentam antígenos para células T CD8+ via MHC de classe I, não classe II.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Células Th1 ativam macrófagos do tipo M1 (pró-inflamatórios e citotóxicos), não M2 (anti-inflamatórios e pró-tumorais).</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Esta sequência descreve a colaboração ideal: a célula dendrítica (APC) ativa células Th1 (helper) via MHC-II e citocinas como IL-12. As células Th1 então fornecem ajuda ("licenciam") para a ativação plena dos linfócitos T CD8+ (que reconhecem o antígeno em MHC-I) e macrófagos M1, orquestrando uma resposta celular robusta.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A expressão de PD-L1 por células tumorais é um mecanismo de inibição, não de ativação. A ligação de PD-L1 ao PD-1 na célula T causa exaustão ou apoptose.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q9">
+            <p class="question-text">9. Uma resposta imune pode ser desencadeada por diferentes classes de antígenos tumorais. Uma célula tumoral que volta a expressar uma proteína normalmente encontrada apenas durante o desenvolvimento fetal está apresentando que tipo de antígeno?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Um Antígeno Específico de Tumor (TSA) derivado de uma proteína mutada.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Um antígeno derivado de um oncovírus.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Um Antígeno Associado a Tumor (TAA).</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Um Padrão Molecular Associado a Dano (DAMP).</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> TSAs (ou neoantígenos) são proteínas que não existem no corpo normal, pois são resultado de mutações no DNA do tumor.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Antígenos virais são derivados de vírus oncogênicos (como HPV ou EBV) e são estranhos ao hospedeiro.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Antígenos Associados a Tumores (TAAs) são proteínas próprias do organismo que estão sendo expressas de forma aberrante pelo tumor. Isso inclui a superexpressão de uma proteína normal ou a reexpressão de uma proteína que deveria estar "desligada" no tecido adulto, como as proteínas fetais (ex: Antígeno Carcinoembrionário - CEA).</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> DAMPs são moléculas intracelulares liberadas durante o estresse ou morte celular que sinalizam perigo para o sistema imune inato, mas não são antígenos apresentados via MHC para a resposta adaptativa.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q10">
+            <p class="question-text">10. O estresse celular dentro de um tumor, causado por fatores como privação de nutrientes ou radiação, pode alertar o sistema imune inato. Qual é o termo geral para as moléculas endógenas liberadas por essas células danificadas que são reconhecidas por receptores imunes inatos?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Neoantígenos.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Citocinas.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Células Supressoras Derivadas de Mieloides (MDSCs).</button></li>
+                <li><button data-option="d" data-correct="true"><span class="option-letter">D</span>Padrões Moleculares Associados a Danos (DAMPs).</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Neoantígenos são peptídeos resultantes de mutações tumorais, apresentados para a resposta adaptativa.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Citocinas são moléculas de sinalização produzidas por células (frequentemente imunes), mas não são as moléculas liberadas pelo dano celular em si.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> MDSCs são um tipo de célula imunossupressora, e não moléculas liberadas por dano.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa D: Correta.</strong> DAMPs (Damage-Associated Molecular Patterns) é o termo que descreve moléculas endógenas (como ATP extracelular, HMGB1, calreticulina) liberadas por células sob estresse ou necrose. Elas funcionam como um sinal de "perigo", ativando receptores da imunidade inata (como TLRs) e iniciando uma resposta inflamatória.</div>
+            </div>
+        </div>
+
+        <h2>Tema 3: Mecanismos de Escape Tumoral</h2>
+        <div class="question-block" id="q11">
+            <p class="question-text">11. Durante a fase de "Equilíbrio" da edição imunológica, o sistema imune exerce uma pressão crônica sobre o tumor. Qual é o principal resultado desta fase que prepara o caminho para o eventual "Escape"?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>A eliminação completa de todas as células tumorais pelo sistema imune adaptativo.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>A seleção e sobrevivência de variantes de células tumorais que são menos imunogênicas.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Um recrutamento maciço de linfócitos T citotóxicos (CTLs) que se tornam exaustos devido à estimulação crônica.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>A diferenciação de todas as células tumorais restantes em um estado permanentemente senescente.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A eliminação completa ocorre na fase de "Eliminação". A fase de Equilíbrio, por definição, é quando a eliminação falha em ser total.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Esta é a essência do processo de "edição tumoral" que ocorre no Equilíbrio. O sistema imune elimina as células tumorais mais "visíveis" (imunogênicas), exercendo uma pressão seletiva que favorece a sobrevivência e proliferação de clones que desenvolveram mecanismos de evasão, como perda de antígenos ou de MHC. Estes clones "editados" são os que eventualmente escapam.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A exaustão de CTLs é um mecanismo que contribui para o escape, mas o principal resultado da fase de Equilíbrio é a seleção de variantes tumorais resistentes.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A senescência é um mecanismo de supressão tumoral, o oposto do que acontece na progressão para a fase de Escape.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q12">
+            <p class="question-text">12. O microambiente tumoral (TME) é frequentemente imunossupressor de forma ativa. Qual combinação de células é mais característica desse meio supressor?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Macrófagos M1, células NK ativadas e linfócitos Th1 efetores.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Células dendríticas com alta expressão de moléculas coestimuladoras e linfócitos T citotóxicos (CTLs).</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Células T reguladoras (Tregs), Macrófagos M2 e Células Supressoras Derivadas de Mieloides (MDSCs).</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Linfócitos B produtores de anticorpos específicos para o tumor e plasmócitos maduros.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Esta combinação descreve uma resposta imune antitumoral eficaz, não um ambiente supressor. M1 e Th1 são pró-inflamatórios e citotóxicos.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Células dendríticas maduras e CTLs ativos também caracterizam uma resposta imune antitumoral, não a supressão.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Esta tríade é o pilar do microambiente imunossupressor. Tregs inibem a função de células T efetoras. Macrófagos M2 (ou TAMs) promovem reparo tecidual, angiogênese e supressão imune. MDSCs são células imaturas que suprimem potentemente as respostas de células T e NK.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Embora a resposta humoral possa ter um papel, a supressão ativa e característica do TME é mediada principalmente por células como Tregs, M2 e MDSCs.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q13">
+            <p class="question-text">13. Um tumor desenvolve a capacidade de secretar altos níveis de IL-10 e TGF-β. Qual é a consequência mais direta dessa ação na resposta imune antitumoral?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Causa uma regulação negativa das moléculas de MHC de classe I nas células tumorais.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Cria uma barreira anatômica, impedindo que as células imunes alcancem o tumor.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Suprime diretamente a função das células T efetoras e promove a diferenciação de células T reguladoras (Tregs).</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Desencadeia a deleção de linfócitos T através da via CTLA-4 no linfonodo.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A perda de MHC é um mecanismo de escape, mas não é a consequência direta da secreção de IL-10 e TGF-β.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> A barreira anatômica (ignorância imunológica) está mais associada à deposição de matriz extracelular, não diretamente a estas citocinas.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> IL-10 e TGF-β são as principais citocinas imunossupressoras. Elas agem diretamente sobre linfócitos T efetores (como Th1 e CTLs) para inibir sua atividade e, ao mesmo tempo, promovem a diferenciação de linfócitos T virgens em Tregs, que amplificam o ambiente supressor.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A deleção via CTLA-4 é um mecanismo de checkpoint que ocorre durante a ativação da célula T no linfonodo, não uma consequência direta da secreção dessas citocinas no microambiente tumoral.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q14">
+            <p class="question-text">14. Os Macrófagos Associados a Tumores (TAMs), primariamente do fenótipo M2, contribuem significativamente para a progressão do tumor. Além de produzir citocinas anti-inflamatórias, qual é um mecanismo metabólico chave que eles empregam para suprimir a resposta imune?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Competem com as células tumorais por glicose, inibindo assim o crescimento do tumor.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Aumentam a expressão de PD-L1, levando à exaustão dos macrófagos M1.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Depletam a arginina do microambiente usando arginases, o que prejudica a função das células T e NK.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Secretam altos níveis de IL-12, o que paradoxalmente leva à anergia das células T.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A competição por glicose geralmente ocorre entre células T e células tumorais, onde as células T são prejudicadas. Macrófagos M2 não são conhecidos por inibir o crescimento tumoral dessa forma.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Embora os TAMs possam expressar PD-L1 para exaurir células T, eles não agem para exaurir macrófagos M1.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Macrófagos M2 expressam a enzima arginase-1, que consome o aminoácido arginina no microambiente. A arginina é essencial para a proliferação e função das células T e NK. Sua depleção é um poderoso mecanismo de imunossupressão metabólica.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Macrófagos M2 secretam citocinas anti-inflamatórias como IL-10, não IL-12. A IL-12 é uma citocina pró-inflamatória, característica de macrófagos M1 e células dendríticas, que promove a resposta Th1.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q15">
+            <p class="question-text">15. Considere um cenário em que uma célula T reconhece seu antígeno tumoral cognato em uma célula dendrítica, mas não consegue ser ativada porque a célula dendrítica não expressa CD80/CD86. Este é um exemplo clássico de que estado de disfunção da célula T?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Ignorância Imunológica.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Anergia.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Supressão.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Deleção.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Ignorância imunológica ocorre quando a célula T e o antígeno nunca se encontram, geralmente devido a uma barreira física ou baixa expressão de antígeno.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> A anergia é definida como um estado de não responsividade induzido quando uma célula T recebe o sinal 1 (reconhecimento do antígeno via TCR-MHC) na ausência do sinal 2 (coestimulação, como a ligação CD28-CD80/CD86). A célula T reconhece o perigo, mas sem a confirmação do sinal 2, ela se torna funcionalmente inativa.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A supressão envolve a ação de outras células, como as Tregs, que inibem ativamente a célula T ou a célula dendrítica.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A deleção refere-se à morte por apoptose da célula T, geralmente induzida por sinais inibitórios persistentes (como via Fas/FasL ou CTLA-4).</div>
+            </div>
+        </div>
+
+        <h2>Tema 4: Princípios e Mecanismos da Imunoterapia (Checkpoints)</h2>
+        <div class="question-block" id="q16">
+            <p class="question-text">16. Inibidores de checkpoint que visam CTLA-4 e PD-1 atuam em diferentes estágios e locais. Qual afirmação contrasta mais precisamente seus principais mecanismos de ação?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>O bloqueio de CTLA-4 atua primariamente em células T efetoras dentro do tumor, enquanto o bloqueio de PD-1 atua em células T virgens nos linfonodos.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>O bloqueio de CTLA-4 potencializa a ativação inicial e a proliferação de células T nos linfonodos, enquanto o bloqueio de PD-1 revitaliza células T exaustas no microambiente tumoral.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>CTLA-4 é um receptor em células tumorais, enquanto PD-1 é um receptor em células dendríticas.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Bloquear CTLA-4 mata diretamente as células T reguladoras, enquanto bloquear PD-1 impede a apoptose de células T induzida por Fas-FasL.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A localização está invertida. CTLA-4 atua primariamente nos linfonodos durante a fase de ativação inicial das células T, enquanto PD-1 atua na periferia e no tumor, na fase efetora.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Esta é a distinção fundamental. O CTLA-4 regula o "liga/desliga" da ativação inicial das células T no linfonodo. Bloqueá-lo aumenta o pool de células T ativadas. O PD-1 atua mais tarde, em células T já ativadas que se tornam "exaustas" pela estimulação crônica no tumor. Bloqueá-lo "reacende" a função dessas células T já presentes no local.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Tanto CTLA-4 quanto PD-1 são receptores expressos em linfócitos T.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> O bloqueio de CTLA-4 não mata Tregs diretamente, mas pode diminuir sua função supressora. O bloqueio de PD-1 interfere na via de exaustão, não na via Fas-FasL, embora o resultado final possa ser a sobrevivência da célula T.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q17">
+            <p class="question-text">17. A molécula CTLA-4 funciona como um "freio" crucial na ativação da célula T. Como ela exerce esse efeito inibitório em nível molecular?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Liga-se diretamente ao receptor de célula T (TCR), impedindo o reconhecimento do antígeno.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>Desfosforila moléculas de sinalização chave a jusante do TCR via SHP-2.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>Compete com o receptor CD28 pela ligação aos ligantes B7 (CD80/CD86) nas APCs devido à sua maior afinidade.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Sequestra diretamente a IL-2, impedindo a proliferação de células T.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> O CTLA-4 não interage com o TCR. Sua ação está focada na via coestimulatória.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> A desfosforilação via SHP-2 é o mecanismo de ação do PD-1, não do CTLA-4.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> O CTLA-4 tem uma afinidade muito maior pelos ligantes B7 (CD80/CD86) do que o receptor coestimulador CD28. Assim, ele "rouba" esses ligantes da interação com o CD28, impedindo que a célula T receba o sinal 2, que é essencial para sua ativação completa, e freando a resposta imune.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Embora a ativação via CTLA-4 possa resultar em menor produção de IL-2, seu mecanismo direto não é o sequestro da citocina.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q18">
+            <p class="question-text">18. Um tumor que expressa altos níveis de PD-L1 em sua superfície está explorando diretamente uma via inibitória para se proteger. Qual é o resultado imediato para uma célula T ativada, que expressa PD-1, ao encontrar essa célula tumoral?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>A célula T sofre apoptose imediata.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>A célula T torna-se anérgica, incapaz de responder a estímulos futuros.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>A ativação da célula T é inibida, levando a um estado de exaustão funcional.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>A célula T é convertida em uma célula T reguladora (Treg).</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Embora a sinalização crônica via PD-1 possa levar à apoptose, o resultado mais imediato e característico é a inibição funcional.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> A anergia está mais associada à falta do sinal 2 durante a ativação inicial, não à inibição na fase efetora via PD-1.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> A ligação do PD-L1 (no tumor) ao PD-1 (na célula T) recruta fosfatases (como a SHP-2) que desfosforilam e inativam componentes da via de sinalização do TCR. Isso desliga a célula T, impedindo-a de exercer suas funções citotóxicas e levando a um estado conhecido como "exaustão".</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A conversão em Treg é induzida por citocinas como o TGF-β, não pela via PD-1.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q19">
+            <p class="question-text">19. Um paciente com melanoma metastático revela ter uma carga mutacional tumoral (TMB) muito alta. Por que este achado é um forte indicador de sucesso para a terapia com um inibidor de PD-1?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Um TMB alto implica que o tumor tem menor probabilidade de expressar MHC de classe I.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Um TMB alto aumenta a probabilidade de produzir neoantígenos que podem ser reconhecidos por células T liberadas pela terapia.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Tumores com TMB alto são conhecidos por serem mais dependentes da via CTLA-4.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Um TMB alto está diretamente correlacionado com alta expressão de PD-L2.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> Não há correlação direta entre TMB e perda de MHC. A perda de MHC é um mecanismo de escape independente.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Uma alta carga de mutações (TMB) significa que o tumor tem maior chance de gerar proteínas mutadas. Peptídeos dessas proteínas, chamados de neoantígenos, são altamente imunogênicos porque não existem no corpo normal. Isso atrai e ativa linfócitos T, que então são suprimidos pela via PD-1. A terapia com inibidores de PD-1 "libera" essas células T já presentes e prontas para atacar.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Embora possam responder a ambos, o TMB alto é um biomarcador clássico de resposta à terapia anti-PD-1/PD-L1, pois indica a presença de alvos (neoantígenos) para as células T efetoras.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> A correlação mais importante é entre TMB e a presença de neoantígenos, não diretamente com a expressão de PD-L2.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q20">
+            <p class="question-text">20. Existe uma distinção mecanística entre terapias que bloqueiam o receptor PD-1 e aquelas que bloqueiam seu ligante, PD-L1. Qual é uma vantagem clínica potencial de usar um anticorpo anti-PD-L1 em vez de um anticorpo anti-PD-1?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Medicamentos anti-PD-L1 são mais eficazes porque bloqueiam o ligante tanto em células tumorais quanto em células imunes.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Ao deixar a interação PD-1/PD-L2 intacta, a terapia anti-PD-L1 pode estar associada a menos efeitos colaterais autoimunes.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Anticorpos anti-PD-L1 levam a uma ativação mais potente das células T porque também bloqueiam o CTLA-4.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>A terapia anti-PD-L1 é primariamente para malignidades hematológicas, enquanto a anti-PD-1 é para tumores sólidos.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A eficácia comparativa é complexa e depende do tipo de tumor. Bloquear o PD-1 também afeta a interação com o ligante em todas as células.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> O receptor PD-1 tem dois ligantes: PD-L1 e PD-L2. Bloquear o PD-1 impede sua interação com ambos. Bloquear apenas o PD-L1 (com atezolizumabe, por exemplo) deixa a via PD-1/PD-L2 intacta. Acredita-se que essa via tenha um papel na manutenção da tolerância periférica, e preservá-la poderia, teoricamente, resultar em menos toxicidades imunomediadas.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Anticorpos anti-PD-L1 são específicos para essa via e não bloqueiam o CTLA-4.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Não há essa divisão estrita. Ambos os tipos de inibidores são usados tanto em tumores sólidos quanto em malignidades hematológicas, dependendo da indicação específica.</div>
+            </div>
+        </div>
+
+        <h2>Tema 5: Terapia com Células CAR-T</h2>
+        <div class="question-block" id="q21">
+            <p class="question-text">21. Qual é a diferença fundamental na forma como uma célula CAR-T reconhece uma célula cancerígena em comparação com um linfócito T citotóxico (CTL) convencional?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Células CAR-T reconhecem antígenos peptídicos processados em MHC de classe I, enquanto CTLs reconhecem proteínas de superfície intactas.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Células CAR-T usam um receptor sintético para reconhecer diretamente um antígeno de superfície na célula tumoral, independentemente da apresentação via MHC.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Células CAR-T são uma forma de imunidade inata e reconhecem a ausência de MHC.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Células CAR-T só conseguem reconhecer antígenos lipídicos em células cancerígenas.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A descrição está invertida. CTLs convencionais reconhecem peptídeos em MHC, enquanto as CAR-T reconhecem antígenos de superfície.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Esta é a definição da tecnologia. O Receptor de Antígeno Quimérico (CAR) é uma proteína sintética que combina o domínio de reconhecimento de um anticorpo (que se liga a um antígeno de superfície intacto) com os domínios de sinalização de uma célula T. Isso permite que a célula T reconheça seu alvo diretamente, sem a necessidade de o antígeno ser processado e apresentado via MHC.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> O reconhecimento da ausência de MHC é característico das células NK. Células CAR-T são uma forma de imunidade adaptativa modificada.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Células CAR-T são tipicamente projetadas para reconhecer antígenos proteicos de superfície, como o CD19 em células B malignas.</div>
+            </div>
+        </div>
+
+        <div class="question-block" id="q22">
+            <p class="question-text">22. A fabricação de células CAR-T envolve várias etapas-chave. Qual é o processo laboratorial crucial que ocorre após a coleta das células T do paciente, mas antes de sua expansão para reinfusão?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>As células T são expostas a altas doses de quimioterapia.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>O sistema imunológico do paciente passa por linfodepleção.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>As células T são geneticamente modificadas, muitas vezes usando um vetor viral, para expressar o Receptor de Antígeno Quimérico.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>As células T são cocultivadas com células tumorais do paciente.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> As células T não são tratadas com quimioterapia; o paciente é que pode receber quimioterapia de linfodepleção.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> A linfodepleção é um procedimento realizado no paciente antes da infusão das células CAR-T, para "abrir espaço" para elas, e não uma etapa laboratorial com as células.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> Após a coleta das células T do paciente (aférese), a etapa central em laboratório é a sua "reprogramação" ou modificação genética. Um vetor, geralmente um lentivírus ou retrovírus inativado, é usado para inserir o gene que codifica o CAR no genoma da célula T.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> As células T não são "treinadas" com células tumorais. Sua especificidade é conferida diretamente pela modificação genética que as faz expressar o CAR.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q23">
+            <p class="question-text">23. A terapia com células CAR-T tem mostrado um sucesso notável, mas atualmente é mais eficaz em certos tipos de câncer do que em outros. Para qual classe de malignidade esta terapia é atualmente mais eficaz?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>Tumores sólidos como melanoma e câncer de pulmão.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Malignidades onco-hematológicas como leucemia e linfoma.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>Igualmente eficaz para tumores sólidos e hematológicos.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Primariamente eficaz para tumores cerebrais devido ao tráfego de células T.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> O tratamento de tumores sólidos com CAR-T ainda é um grande desafio, devido a fatores como o microambiente imunossupressor e a dificuldade de encontrar alvos exclusivos.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> O sucesso revolucionário da terapia CAR-T foi alcançado em malignidades hematológicas, como leucemia linfoblástica aguda de células B, linfomas não-Hodgkin e mieloma múltiplo. Nesses casos, as células tumorais estão mais acessíveis na corrente sanguínea e expressam antígenos de superfície bem definidos (como o CD19).</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> Há uma clara disparidade na eficácia, com sucesso muito maior em cânceres hematológicos até o momento.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Embora existam pesquisas para tumores cerebrais, esta não é a principal área de eficácia atual da terapia CAR-T.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q24">
+            <p class="question-text">24. Existe uma distinção fundamental entre as terapias CAR-T atualmente aprovadas e a "edição gênica". Qual é a natureza da modificação genética usada nos produtos CAR-T aprovados?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>É uma técnica de edição gênica usando CRISPR para corrigir um gene defeituoso dentro da célula T.</button></li>
+                <li><button data-option="b"><span class="option-letter">B</span>É uma técnica de supressão gênica que silencia a expressão de PD-1.</button></li>
+                <li><button data-option="c" data-correct="true"><span class="option-letter">C</span>É um processo de adição gênica, onde o gene para o CAR é inserido no genoma da célula T.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>Envolve a inserção temporária de mRNA para o CAR, o que não é uma modificação permanente.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> A edição gênica (como com CRISPR), que envolve alterar, remover ou corrigir sequências específicas do genoma, ainda não é usada em terapias aprovadas no Brasil.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa B: Incorreta.</strong> Embora a supressão de genes como PD-1 seja uma estratégia de pesquisa para melhorar as células CAR-T, não é a modificação primária das terapias atualmente aprovadas.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa C: Correta.</strong> As terapias CAR-T aprovadas utilizam a "adição gênica". Isso significa que um novo gene (o que codifica o CAR) é inserido no genoma da célula T, geralmente de forma semi-aleatória, usando um vetor viral. A célula T ganha uma nova função sem que seu genoma original seja "editado".</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> As terapias aprovadas usam vetores virais que integram o gene do CAR ao DNA da célula T, resultando em uma modificação genética estável e duradoura, que é passada para as células-filhas quando a célula T se divide.</div>
+            </div>
+        </div>
+        
+        <div class="question-block" id="q25">
+            <p class="question-text">25. A reprogramação de células T para criar células CAR-T frequentemente utiliza um vírus modificado. Qual afirmação resume com precisão este processo baseado em vetor viral?</p>
+            <ul class="options-list">
+                <li><button data-option="a"><span class="option-letter">A</span>O vírus infecta as células tumorais do paciente, tornando-as mais visíveis para as células T.</button></li>
+                <li><button data-option="b" data-correct="true"><span class="option-letter">B</span>Um vírus inofensivo, carregando o gene para o CAR, "infecta" as células T do paciente, fazendo com que integrem o novo gene e produzam o receptor.</button></li>
+                <li><button data-option="c"><span class="option-letter">C</span>O vírus é usado para destruir o sistema imunológico existente do paciente antes da infusão das células CAR-T.</button></li>
+                <li><button data-option="d"><span class="option-letter">D</span>O próprio vírus é o agente terapêutico, atuando como um vírus oncolítico.</button></li>
+            </ul>
+            <div class="justification-container">
+                <h3>Justificativas</h3>
+                <div class="justification-item incorrect-justification"><strong>Alternativa A: Incorreta.</strong> O vírus é usado para modificar as células T em laboratório (ex vivo), não para infectar as células tumorais no paciente.</div>
+                <div class="justification-item correct-justification"><strong>Alternativa B: Correta.</strong> Este é o princípio do uso de vetores virais (como lentivírus). O vírus é usado como um veículo para entregar o material genético (o gene do CAR) para dentro da célula T. O vírus foi modificado para ser incapaz de se replicar, mas ainda consegue inserir o gene de interesse no genoma da célula hospedeira (a célula T).</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa C: Incorreta.</strong> A destruição do sistema imune (linfodepleção) é feita com quimioterapia, não com o vetor viral.</div>
+                <div class="justification-item incorrect-justification"><strong>Alternativa D: Incorreta.</strong> Este processo descreve a terapia com vírus oncolíticos, que é uma estratégia de imunoterapia diferente, onde o vírus infecta e destrói seletivamente as células tumorais. No caso do CAR-T, o vírus é apenas um vetor para modificar a célula T.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionBlocks = document.querySelectorAll('.question-block');
+
+            questionBlocks.forEach(block => {
+                const buttons = block.querySelectorAll('.options-list button');
+                const justificationContainer = block.querySelector('.justification-container');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Disable all buttons in this block
+                        buttons.forEach(btn => btn.disabled = true);
+
+                        const isCorrect = this.dataset.correct === 'true';
+                        
+                        // Mark the clicked button
+                        if (isCorrect) {
+                            this.classList.add('correct');
+                        } else {
+                            this.classList.add('incorrect');
+                            // Also show the correct one
+                            const correctButton = block.querySelector('button[data-correct="true"]');
+                            if (correctButton) {
+                                correctButton.classList.add('correct');
+                            }
+                        }
+
+                        // Show the justification
+                        if (justificationContainer) {
+                            justificationContainer.style.display = 'block';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
